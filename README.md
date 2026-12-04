@@ -80,22 +80,31 @@ For current harness-specific behaviour, consult the [VS Code custom agent file r
 
 ## Installation
 
-For user-level use across VS Code workspaces, copy `.agent.md` files to:
+### Windows
 
-- Windows: `%USERPROFILE%\.copilot\agents`
-- macOS/Linux: `~/.copilot/agents`
+Use the [Windows agent installer (`install.bat`)](./install.bat) to make the agents available to VS Code without copying them. The installer creates a junction (a folder link) to your checkout, so keep the checkout in place.
 
-### Windows PowerShell
+**Warning:** If `%USERPROFILE%\.copilot\agents` is a real folder, replacing it can permanently delete the folder and everything in it. Review and back up any local agent files before agreeing to replace it. If the path is already a junction, replacement removes only the link, not the files it points to.
 
-```powershell
-$source = (Get-Location).Path
-$destination = Join-Path $HOME '.copilot\agents'
-New-Item -ItemType Directory -Force -Path $destination | Out-Null
-Get-ChildItem -LiteralPath $source -Filter '*.agent.md' -File |
-    Copy-Item -Destination $destination -Force
-```
+#### Install the agents
 
-Keep `README.md` in this repository; do not copy it into the agents directory. Install the companion skills and instructions into their respective user-level directories as described in those repositories. Review local customisations before overwriting files with matching names. Restart or refresh the VS Code Chat view if the updated agents do not appear. Verify the active harness is GitHub Copilot.
+1. Store the checkout outside `%USERPROFILE%\.copilot\agents`. Make sure `%USERPROFILE%\.copilot` already exists; the installer does not create it.
+2. Run `install.bat` from the checkout. The installer uses your Windows profile and does not ask for a username.
+3. Check that the displayed **Link** is `%USERPROFILE%\.copilot\agents` and **Target** is the folder containing `install.bat`. Press `1` (**Add junction**) if both paths are correct. If not, press `3` (**Cancel**).
+4. If the link path already exists, press `N` to cancel or `Y` to replace it after reviewing the warning above.
+
+#### Uninstall the agents
+
+1. Run `install.bat` again and press `2` (**Remove junction**).
+2. When asked, press `Y` to confirm. This removes the junction, not the checkout files. The installer refuses to remove a real folder.
+
+### macOS and Linux
+
+For user-level use across VS Code workspaces, manually copy only the `.agent.md` files to `~/.copilot/agents`. Keep `README.md` in this repository; do not copy it into the agents directory. Review local customisations before overwriting files with matching names.
+
+### Companion setup and VS Code refresh
+
+Install the companion skills and instructions into their respective user-level directories as described in those repositories. Restart or refresh the VS Code Chat view if the updated agents do not appear. Verify the active harness is GitHub Copilot.
 
 ## Companion repositories
 
